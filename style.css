@@ -1,0 +1,501 @@
+h1 {
+    text-align: center;
+    margin-top: 5;
+    font-family: "Pacifico", cursive;
+    font-size: 48px;
+    color: #b5195f;
+    text-shadow: 2px 2px 0 #ffd6ec;
+    letter-spacing: 2px;
+}
+h4 {
+  text-align: center;
+  font-size: 22px;
+  color: #6b3e26;
+  border-bottom: 3px solid #ff9ec7;
+  padding-bottom: 6px;
+  margin: 10px 20px;
+}
+body {
+    background: linear-gradient(135deg, #fff4ec, #ffe3ec, #ffd6e4);
+    background-attachment: fixed;
+}
+* {
+    box-sizing: border-box;
+}
+#web {
+    display: flex;
+    gap: 20px;
+    height: 70vh;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+#categories {
+    width: 180px ;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    border-radius: 10px;
+    padding: 12px;
+    background-image: url(font-caterogy.jpg);
+}
+
+.category-btn{
+    flex:1 ;
+    width: 80%;
+    text-align: center;
+    flex-direction: column;
+    padding: 12px;
+    font-size: 16px;
+    border:none;
+    border-radius: 12px;
+    background: #d8bfd8;
+    color: black;
+    cursor:pointer;
+    transition: 0.15s;
+}
+
+.category-btn:hover{
+    background: #dda0dd;
+    transform: scale(1.03);
+}
+
+#sandwich {
+    width: 700px ;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border-radius: 10px;
+    flex: 1;
+    background-image: url(fond-sandwich.jpg);
+    background-size: cover;
+    background-position: center bottom;
+}
+
+#ingredients {
+    width: 300px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: flex-start;
+    gap: 15px;
+    border-radius: 10px;
+    padding: 15px;
+    background-image: url(font-ingridiant.jpg);
+    background-size: cover;
+}
+
+#ingredients h4 {
+    width: 100%;
+}
+
+.ingredient {
+    width: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+}
+
+.ingredient p {
+    margin: 5px;
+    font-weight: bold;
+}
+
+.ingredient-shape {
+    width: 65px;
+    height: 65px;
+    transition: 0.2s;
+}
+
+.ingredient:hover .ingredient-shape {
+    transform: scale(1.15);
+}
+
+.lettuce {
+    width: 65px;
+    height: 65px;
+    background-color: #65b94b;
+    border: 3px solid #438b37;
+    border-radius: 50% 30% 50% 30%;
+    transform: rotate(-15deg);
+    box-shadow: inset 0 0 5px #b5e68a;
+}
+
+.tomato {
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(circle, #ff7660, #d62828);
+    border: 3px solid #c62828;
+    border-radius: 50%;
+    box-shadow: inset 0 0 5px #ffaaaa;
+}
+
+.onion {
+    width: 60px;
+    height: 60px;
+    background-color: #e8b5dc;
+    border: 4px solid #bd75ad;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 7px #f5d9ed;
+}
+
+.cucumber {
+    width: 60px;
+    height: 60px;
+    background-color: #d5edb5;
+    border: 6px solid #438b37;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 4px #a8d66d;
+}
+
+.pickles {
+    width: 65px;
+    height: 28px;
+    background: linear-gradient(#a8c957, #557d24);
+    border: 2px solid #42651c;
+    border-radius: 50%;
+    transform: rotate(-20deg);
+}
+
+.bell-pepper {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #ff7777, #d62828);
+    border: 3px solid #a71919;
+    border-radius: 40% 40% 50% 50%;
+}
+
+.beef {
+    width: 70px;
+    height: 55px;
+    background: linear-gradient(#c65b50, #8b2525);
+    border: 3px solid #692020;
+    border-radius: 50%;
+    transform: rotate(-10deg);
+    box-shadow: inset 0 0 5px #e99b8b;
+}
+
+.chicken {
+    width: 70px;
+    height: 55px;
+    background: linear-gradient(#f5c27a, #c98235);
+    border: 3px solid #a65e24;
+    border-radius: 45% 50% 40% 55%;
+    box-shadow: inset 0 0 5px #ffe0a3;
+}
+
+.turkey {
+    width: 70px;
+    height: 55px;
+    background: linear-gradient(#e5b18b, #a96d4d);
+    border: 3px solid #945638;
+    border-radius: 50%;
+    box-shadow: inset 0 0 5px #f5d0ae;
+}
+
+.jambon {
+    width: 70px;
+    height: 50px;
+    background: linear-gradient(#ffb6b9, #e77d91);
+    border: 3px solid #d45d78;
+    border-radius: 45% 55% 50% 40%;
+    transform: rotate(10deg);
+    box-shadow: inset 0 0 5px #ffe0e0;
+}
+
+.cheddar {
+    width: 65px;
+    height: 65px;
+    background: linear-gradient(#ffe16b, #ffb900);
+    border: 3px solid #d99500;
+    border-radius: 8px;
+    transform: rotate(-5deg);
+    box-shadow: inset 0 0 5px #fff0a3;
+}
+
+.mozzarella {
+    width: 65px;
+    height: 55px;
+    background: linear-gradient(#ffffff, #e9dfc5);
+    border: 2px solid #d8ceb5;
+    border-radius: 50%;
+    box-shadow: inset 0 0 7px #ffffff;
+}
+
+.swiss-cheese {
+    width: 70px;
+    height: 55px;
+    background-color: #f5d77e;
+    border: 3px solid #d6ae48;
+    border-radius: 8px;
+    position: relative;
+}
+
+.american-cheese {
+    width: 65px;
+    height: 55px;
+    background: linear-gradient(#ffdc60, #ff9f1c);
+    border: 3px solid #e68a00;
+    border-radius: 5px;
+    transform: rotate(-8deg);
+}
+
+.mayonnaise {
+    width: 65px;
+    height: 45px;
+    background: linear-gradient(#ffffff, #e8dfc9);
+    border: 2px solid #d8ceb5;
+    border-radius: 50%;
+    box-shadow: inset 0 0 5px white;
+}
+
+.ketchup {
+    width: 65px;
+    height: 45px;
+    background: linear-gradient(#ff6655, #c62828);
+    border: 2px solid #a51d1d;
+    border-radius: 50%;
+    box-shadow: inset 0 0 5px #ffaaaa;
+}
+
+.mustard {
+    width: 65px;
+    height: 45px;
+    background: linear-gradient(#ffe66d, #d6a500);
+    border: 2px solid #b58a00;
+    border-radius: 50%;
+}
+
+.bbq-sauce {
+    width: 65px;
+    height: 45px;
+    background: linear-gradient(#9b5030, #4e2115);
+    border: 2px solid #542315;
+    border-radius: 50%;
+}
+
+.coca {
+    width: 40px;
+    height: 65px;
+    background: linear-gradient(to right, #5c1717, #b52b20, #641515);
+    border: 2px solid #4a1010;
+    border-radius: 8px 8px 12px 12px;
+    box-shadow: inset 5px 0 5px #c45b50;
+}
+
+.eau {
+    width: 40px;
+    height: 65px;
+    background: linear-gradient(to right, #bdeaff, #e8faff, #82d4f5);
+    border: 2px solid #65b9df;
+    border-radius: 8px 8px 12px 12px;
+}
+
+.french-fries {
+    width: 65px;
+    height: 60px;
+    background: repeating-linear-gradient(
+        90deg,
+        #ffd34e 0px,
+        #ffd34e 9px,
+        #e6a928 10px,
+        #e6a928 12px
+    );
+    border: 3px solid #d99a25;
+    border-radius: 8px;
+}
+
+.onion-rings {
+    width: 65px;
+    height: 55px;
+    background-color: #f3c77b;
+    border: 7px solid #d99a45;
+    border-radius: 50%;
+    box-shadow: inset 0 0 5px #ffe3a3;
+}
+
+.chicken-nuggets {
+    width: 65px;
+    height: 50px;
+    background: linear-gradient(#e8b15c, #b87528);
+    border: 3px solid #a86520;
+    border-radius: 40% 55% 45% 35%;
+    box-shadow: inset 0 0 5px #f8d18a;
+}
+
+.coleslaw {
+    width: 65px;
+    height: 55px;
+    background: repeating-linear-gradient(
+        45deg,
+        #f5f0d0 0px,
+        #f5f0d0 5px,
+        #9dbb62 6px,
+        #e8d6a8 9px
+    );
+    border: 3px solid #d4c69b;
+    border-radius: 50%;
+}
+
+.baguette {
+    width: 85px;
+    height: 35px;
+    background: linear-gradient(#f9d58b, #d99a45);
+    border: 2px solid #a96b2c;
+    border-radius: 50%;
+    transform: rotate(-10deg);
+    box-shadow: inset 0 4px 5px #ffe6ae;
+}
+
+.pain-blanc {
+    width: 75px;
+    height: 50px;
+    background: linear-gradient(#fff0c9, #e9c58b);
+    border: 2px solid #d4ad78;
+    border-radius: 50% 50% 12px 12px;
+}
+
+.pain-complet {
+    width: 75px;
+    height: 50px;
+    background: linear-gradient(#b9824c, #754522);
+    border: 2px solid #63391e;
+    border-radius: 50% 50% 12px 12px;
+}
+
+
+/* Zone de construction du sandwich */
+
+#sandwich {
+    position: relative;
+    overflow: hidden;
+}
+
+#sandwich h4 {
+    position: relative;
+    z-index: 100;
+}
+
+#sandwich-items {
+    position: absolute;
+    left: 50%;
+    bottom: 6%;
+    transform: translateX(-50%);
+
+    width: 65%;
+    height: 190px;
+
+    display: block;
+}
+
+/* Ingrédients ajoutés sur le plat */
+
+.sandwich-piece {
+    position: absolute;
+
+    left: 50%;
+    bottom: 10px;
+
+    transform: translateX(-50%) rotate(0deg);
+
+    z-index: 1;
+    pointer-events: none;
+
+    box-shadow: 0 4px 5px rgba(0, 0, 0, 0.18);
+}
+
+/* BREAD */
+
+.sandwich-piece.baguette {
+    width: 260px;
+    height: 85px;
+}
+
+.sandwich-piece.pain-blanc {
+    width: 240px;
+    height: 85px;
+}
+
+.sandwich-piece.pain-complet {
+    width: 240px;
+    height: 85px;
+}
+
+/* MEATS */
+
+.sandwich-piece.beef,
+.sandwich-piece.chicken,
+.sandwich-piece.turkey,
+.sandwich-piece.jambon {
+    width: 190px;
+    height: 55px;
+}
+
+/* VEGETABLES */
+
+.sandwich-piece.lettuce {
+    width: 230px;
+    height: 35px;
+}
+
+.sandwich-piece.tomato,
+.sandwich-piece.onion,
+.sandwich-piece.cucumber {
+    width: 65px;
+    height: 40px;
+}
+
+.sandwich-piece.pickles {
+    width: 150px;
+    height: 30px;
+}
+
+.sandwich-piece.bell-pepper {
+    width: 65px;
+    height: 40px;
+}
+
+/* CHEESES */
+
+.sandwich-piece.cheddar,
+.sandwich-piece.american-cheese,
+.sandwich-piece.swiss-cheese {
+    width: 180px;
+    height: 45px;
+}
+
+.sandwich-piece.mozzarella {
+    width: 170px;
+    height: 45px;
+}
+
+/* SAUCES */
+
+.sandwich-piece.mayonnaise,
+.sandwich-piece.ketchup,
+.sandwich-piece.mustard,
+.sandwich-piece.bbq-sauce {
+    width: 180px;
+    height: 20px;
+}
+
+/* DRINKS */
+
+.sandwich-piece.coca,
+.sandwich-piece.eau {
+    width: 40px;
+    height: 70px;
+}
+
+/* SIDES */
+
+.sandwich-piece.french-fries,
+.sandwich-piece.chicken-nuggets,
+.sandwich-piece.onion-rings,
+.sandwich-piece.coleslaw {
+    width: 85px;
+    height: 60px;
+}
