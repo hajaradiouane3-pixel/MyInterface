@@ -67,7 +67,6 @@ body {
     flex-direction: column;
     gap: 20px;
     border-radius: 10px;
-    flex: 1;
     background-image: url(fond-sandwich.jpg);
     background-size: cover;
     background-position: center bottom;
@@ -104,13 +103,8 @@ body {
     font-weight: bold;
 }
 
-.ingredient-shape {
-    width: 65px;
-    height: 65px;
-    transition: 0.2s;
-}
 
-.ingredient:hover .ingredient-shape {
+.ingredient:hover{
     transform: scale(1.15);
 }
 
@@ -120,7 +114,6 @@ body {
     background-color: #65b94b;
     border: 3px solid #438b37;
     border-radius: 50% 30% 50% 30%;
-    transform: rotate(-15deg);
     box-shadow: inset 0 0 5px #b5e68a;
 }
 
@@ -196,15 +189,7 @@ body {
     box-shadow: inset 0 0 5px #f5d0ae;
 }
 
-.jambon {
-    width: 70px;
-    height: 50px;
-    background: linear-gradient(#ffb6b9, #e77d91);
-    border: 3px solid #d45d78;
-    border-radius: 45% 55% 50% 40%;
-    transform: rotate(10deg);
-    box-shadow: inset 0 0 5px #ffe0e0;
-}
+
 
 .cheddar {
     width: 65px;
@@ -297,13 +282,7 @@ body {
 .french-fries {
     width: 65px;
     height: 60px;
-    background: repeating-linear-gradient(
-        90deg,
-        #ffd34e 0px,
-        #ffd34e 9px,
-        #e6a928 10px,
-        #e6a928 12px
-    );
+    background: repeating-linear-gradient( 90deg, #ffd34e 0px, #ffd34e 9px, #e6a928 10px,  #e6a928 12px );
     border: 3px solid #d99a25;
     border-radius: 8px;
 }
@@ -329,13 +308,7 @@ body {
 .coleslaw {
     width: 65px;
     height: 55px;
-    background: repeating-linear-gradient(
-        45deg,
-        #f5f0d0 0px,
-        #f5f0d0 5px,
-        #9dbb62 6px,
-        #e8d6a8 9px
-    );
+    background: repeating-linear-gradient( 45deg,#f5f0d0 0px,#f5f0d0 5px, #9dbb62 6px, #e8d6a8 9px);
     border: 3px solid #d4c69b;
     border-radius: 50%;
 }
@@ -364,138 +337,4 @@ body {
     background: linear-gradient(#b9824c, #754522);
     border: 2px solid #63391e;
     border-radius: 50% 50% 12px 12px;
-}
-
-
-/* Zone de construction du sandwich */
-
-#sandwich {
-    position: relative;
-    overflow: hidden;
-}
-
-#sandwich h4 {
-    position: relative;
-    z-index: 100;
-}
-
-#sandwich-items {
-    position: absolute;
-    left: 50%;
-    bottom: 6%;
-    transform: translateX(-50%);
-
-    width: 65%;
-    height: 190px;
-
-    display: block;
-}
-
-/* Ingrédients ajoutés sur le plat */
-
-.sandwich-piece {
-    position: absolute;
-
-    left: 50%;
-    bottom: 10px;
-
-    transform: translateX(-50%) rotate(0deg);
-
-    z-index: 1;
-    pointer-events: none;
-
-    box-shadow: 0 4px 5px rgba(0, 0, 0, 0.18);
-}
-
-/* BREAD */
-
-.sandwich-piece.baguette {
-    width: 260px;
-    height: 85px;
-}
-
-.sandwich-piece.pain-blanc {
-    width: 240px;
-    height: 85px;
-}
-
-.sandwich-piece.pain-complet {
-    width: 240px;
-    height: 85px;
-}
-
-/* MEATS */
-
-.sandwich-piece.beef,
-.sandwich-piece.chicken,
-.sandwich-piece.turkey,
-.sandwich-piece.jambon {
-    width: 190px;
-    height: 55px;
-}
-
-/* VEGETABLES */
-
-.sandwich-piece.lettuce {
-    width: 230px;
-    height: 35px;
-}
-
-.sandwich-piece.tomato,
-.sandwich-piece.onion,
-.sandwich-piece.cucumber {
-    width: 65px;
-    height: 40px;
-}
-
-.sandwich-piece.pickles {
-    width: 150px;
-    height: 30px;
-}
-
-.sandwich-piece.bell-pepper {
-    width: 65px;
-    height: 40px;
-}
-
-/* CHEESES */
-
-.sandwich-piece.cheddar,
-.sandwich-piece.american-cheese,
-.sandwich-piece.swiss-cheese {
-    width: 180px;
-    height: 45px;
-}
-
-.sandwich-piece.mozzarella {
-    width: 170px;
-    height: 45px;
-}
-
-/* SAUCES */
-
-.sandwich-piece.mayonnaise,
-.sandwich-piece.ketchup,
-.sandwich-piece.mustard,
-.sandwich-piece.bbq-sauce {
-    width: 180px;
-    height: 20px;
-}
-
-/* DRINKS */
-
-.sandwich-piece.coca,
-.sandwich-piece.eau {
-    width: 40px;
-    height: 70px;
-}
-
-/* SIDES */
-
-.sandwich-piece.french-fries,
-.sandwich-piece.chicken-nuggets,
-.sandwich-piece.onion-rings,
-.sandwich-piece.coleslaw {
-    width: 85px;
-    height: 60px;
 }
