@@ -9,7 +9,7 @@ const ingredients = {
     cheeses: ["Cheddar", "Mozzarella", "Swiss Cheese", "American Cheese"],
     Sauces: ["Mayonnaise", "Ketchup", "Mustard", "BBQ Sauce"],
     Drinks: ["Coca", "Jus d'orange", "Eau"],
-    Sides: ["French Fries", "Onion Rings", "Chicken Nuggets", "Coleslaw"]
+    Sides: ["French Fries", "Onion Rings", "Chicken Nuggets"]
 };
 
 buttons.forEach(function(btn) {
@@ -27,7 +27,7 @@ buttons.forEach(function(btn) {
 
             const shape = document.createElement("div");
             shape.classList.add("ingredient-shape");
-
+            
             const slug = name.toLowerCase().replaceAll(" ", "-");
 
             shape.classList.add(slug);
