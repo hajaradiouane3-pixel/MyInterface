@@ -60,7 +60,6 @@ function removeBread() {
     currentBread = null;
 }
 
-/* ----- autres ingrédients ----- */
 function addToSandwich(slug, category) {
     const piece = createShape(slug);
     piece.dataset.slug = slug;
@@ -83,7 +82,6 @@ function removeFromSandwich(slug) {
     }
 }
 
-/* ----- affichage d'une catégorie ----- */
 function showCategory(category) {
     const list = ingredients[category];
 
@@ -159,7 +157,6 @@ buttons.forEach(function (btn) {
     });
 });
 
-/* ----- boutons d'action ----- */
 document.getElementById("restart-btn").addEventListener("click", function () {
     stack.innerHTML = "";
     drinksBox.innerHTML = "";
@@ -171,11 +168,37 @@ document.getElementById("restart-btn").addEventListener("click", function () {
     ingredientsBox.innerHTML = "<h4>pick a category</h4>";
 });
 
-document.getElementById("play-btn").addEventListener("click", function () {
-    // TODO : lancer le jeu ici
-    alert("Le jeu arrive bientôt !");
+document.getElementById("finish-btn").addEventListener("click", function () {
+    const stack = document.getElementById("stack");
+    const drinks = document.getElementById("drinks");
+    const sides = document.getElementById("sides");
+
+    const popup = document.getElementById("finish-popup");
+    const title = popup.querySelector("h1");
+    const message = popup.querySelectorAll("p");
+
+    const hasIngredients =
+        stack.children.length > 0 ||
+        drinks.children.length > 0 ||
+        sides.children.length > 0;
+
+    if (hasIngredients) {
+        title.textContent = "🎉 Congratulations!";
+        message[0].textContent = "Your sandwich is ready!";
+        message[1].textContent = "You created your own delicious masterpiece. 🥪";
+    } else {
+        title.textContent = "Oops! 😅";
+        message[0].textContent = "You haven't created your sandwich yet!";
+        message[1].textContent = "Choose your favorite ingredients and build your sandwich! 💗";
+    }
+
+    popup.style.display = "flex";
 });
 
-document.getElementById("finish-btn").addEventListener("click", function () {
-    alert("Bon appétit ! 🥪");
+document.getElementById("start-btn").addEventListener("click", function () {
+    document.getElementById("welcome-popup").style.display = "none";
+});
+
+document.getElementById("close-popup").addEventListener("click", function () {
+    document.getElementById("finish-popup").style.display = "none";
 });
