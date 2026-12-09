@@ -4,15 +4,15 @@ const stack = document.getElementById("stack");
 const drinksBox = document.getElementById("drinks");
 const sidesBox = document.getElementById("sides");
 const buttons = document.querySelectorAll(".category-btn");
+let draggedPlus = null;
 
 const ingredients = {
     Bread: ["Baguette", "Pain blanc", "Pain complet"],
     Meats: ["Beef", "Chicken", "Turkey"],
-    Vegetables: ["Lettuce", "Tomato", "Onion", "Pickles", "Cucumber", "Bell Pepper"],
+    Vegetables: ["Lettuce", "Tomato", "Onion", "Pickles", , "Bell Pepper"],
     cheeses: ["Cheddar", "Mozzarella", "Swiss Cheese", "American Cheese"],
     Sauces: ["Mayonnaise", "Ketchup", "Mustard", "BBQ Sauce"],
     Drinks: ["Coca", "Jus d'orange", "Eau"],
-    Sides: ["French Fries", "Onion Rings", "Chicken Nuggets"]
 };
 
 const breadColors = {
@@ -66,8 +66,6 @@ function addToSandwich(slug, category) {
 
     if (category === "Drinks") {
         drinksBox.appendChild(piece);
-    } else if (category === "Sides") {
-        sidesBox.appendChild(piece);
     } else {
         // on insère juste avant la partie haute du pain => entre les deux pains
         const topBun = stack.querySelector(".bun-top");
@@ -85,7 +83,7 @@ function removeFromSandwich(slug) {
 function showCategory(category) {
     const list = ingredients[category];
 
-    ingredientsBox.innerHTML = `<h4>${category}</h4>`;
+    ingredientsBox.innerHTML = `<h4>${category}</h4>`; //innerHTML vide l'ancienne liste et affiche le titre de la nouvelle catégorie
 
     list.forEach(function (name) {
         const slug = makeSlug(name);
@@ -93,6 +91,11 @@ function showCategory(category) {
 
         const ingredient = document.createElement("div");
         ingredient.classList.add("ingredient");
+        ingredient.addEventListener("dragstart", function (e) {
+    draggedPlus = plus;
+    const shape = ingredient.querySelector(".ingredient-shape");
+    e.dataTransfer.setDragImage(shape, 32, 25); // l'image qui suit la souris
+});
 
         const label = document.createElement("p");
         label.textContent = name;
@@ -148,6 +151,7 @@ function showCategory(category) {
         ingredient.appendChild(controls);
 
         ingredientsBox.appendChild(ingredient);
+
     });
 }
 
@@ -201,4 +205,14 @@ document.getElementById("start-btn").addEventListener("click", function () {
 
 document.getElementById("close-popup").addEventListener("click", function () {
     document.getElementById("finish-popup").style.display = "none";
+});
+
+sandwichBox.addEventListener("dragover", function (e) {
+    e.preventDefault(); // allows dropping
+});
+
+sandwichBox.addEventListener("drop", function (e) {
+    e.preventDefault();
+    if (draggedPlus) draggedPlus.click();
+    draggedPlus = null;
 });
