@@ -173,19 +173,16 @@ body {
 #stack .mayonnaise, #stack .ketchup, #stack .mustard, #stack .bbq-sauce {
     height: 8px; border-radius: 8px; transform: none;
 }
-#stack .american-cheese { transform: none; }
 
-/* les deux parties du pain */
 .bun { width: 260px; margin-top: -8px; }
 .bun-bottom { height: 45px; border-radius: 8px 8px 30px 30px; }
 .bun-top    { height: 90px; border-radius: 85px 85px 12px 12px / 60px 60px 12px 12px; }
 
-/* ----- pains ----- */
 .baguette     { width: 65px; height: 22px; background: #b38540; border-radius: 20px; margin-top: 20px; transform: rotate(-20deg); }
 .pain-blanc   { height: 45px; background: #d8b871; border-radius: 50% 50% 10px 10px; }
 .pain-complet { height: 45px; background: #9b703b; border-radius: 50% 50% 10px 10px; }
 
-/* ----- viandes ----- */
+
 .beef {
     height: 40px;
     background: linear-gradient(to bottom, #a05235, #7a3b24 65%, #542719);
@@ -210,7 +207,6 @@ body {
     box-shadow: 0 5px 0 #b36e66, inset 0 3px 5px rgba(255,255,255,0.3);
 }
 
-/* ----- légumes ----- */
 .lettuce {
     height: 30px;
     background: #7bc74d;
@@ -245,13 +241,11 @@ body {
 }
 .bell-pepper { background: #43a047; border-radius: 40% 40% 50% 50%; }
 
-/* ----- fromages ----- */
 .cheddar          { height: 14px; margin-top: 25px; background: #ffb300; }
 .mozzarella       { height: 40px; background: #fff8e1; border-radius: 50%; }
 .swiss-cheese     { height: 40px; background: radial-gradient(circle at 25% 35%, #e0b84c 5px, transparent 6px), radial-gradient(circle at 70% 60%, #e0b84c 6px, transparent 7px), #ffe082; }
 .american-cheese  { height: 40px; background: #ffc107; transform: rotate(45deg) scale(.8); }
 
-/* ----- sauces ----- */
 .mayonnaise, .ketchup, .mustard, .bbq-sauce {
     width: 45px; height: 45px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
 }
@@ -260,7 +254,6 @@ body {
 .mustard    { background: #fbc02d; }
 .bbq-sauce  { background: #5d2e1a; }
 
-/* ----- boissons ----- */
 .coca {
     width: 60px;
     height: 100px;
@@ -270,13 +263,7 @@ body {
     box-shadow: inset 5px 0 8px rgba(255,255,255,0.2);
 }
 
-.jus-d-orange {
-    width: 60px;
-    height: 100px;
-    background: linear-gradient(90deg, #e87500, #ffb52e, #e87500);
-    border-radius: 4px 4px 14px 14px;
-    box-shadow: inset 5px 0 8px rgba(255,255,255,0.25);
-}
+
 
 .eau {
     width: 60px;
@@ -332,7 +319,6 @@ body {
     cursor: pointer;
 }
 
-/* ----- fenêtre d'accueil ----- */
 #welcome-popup {
     position: fixed;
     inset: 0;
@@ -340,7 +326,6 @@ body {
     justify-content: center;
     align-items: center;
     background: linear-gradient(135deg, #fff4ec, #ffe3ec, #ffd6e4);
-    z-index: 2000;
 }
 
 #start-btn {
@@ -353,5 +338,5 @@ body {
     cursor: pointer;
 }
 
-#sides { width: 90px; }       /* même largeur que les boissons */
-#table { padding-bottom: 75px; }  /* descend le sandwich */
+#sides { width: 90px; }       
+#table { padding-bottom: 75px; }  

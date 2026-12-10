@@ -4,7 +4,7 @@ const stack = document.getElementById("stack");
 const drinksBox = document.getElementById("drinks");
 const sidesBox = document.getElementById("sides");
 const buttons = document.querySelectorAll(".category-btn");
-let draggedPlus = null;
+
 
 const ingredients = {
     Bread: ["Baguette", "Pain blanc", "Pain complet"],
@@ -12,21 +12,20 @@ const ingredients = {
     Vegetables: ["Lettuce", "Tomato", "Onion", "Pickles", , "Bell Pepper"],
     cheeses: ["Cheddar", "Mozzarella", "Swiss Cheese", "American Cheese"],
     Sauces: ["Mayonnaise", "Ketchup", "Mustard", "BBQ Sauce"],
-    Drinks: ["Coca", "Jus d'orange", "Eau"],
+    Drinks: ["Coca", "Eau"],
 };
 
 const breadColors = {
-    "baguette": "#e0a954",
-    "pain-blanc": "#f3deb0",
-    "pain-complet": "#b98a52"
+    "baguette": "#c39863",
+    "pain-blanc": "#b38540",
+    "pain-complet": "#9b703b"
 };
 
-// garde le nombre de chaque ingrédient, même si on change de catégorie
 const counts = {};
-let currentBread = null;   // un seul pain à la fois
+let currentBread = null;   
 
 function makeSlug(name) {
-    return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "");
+    return name.toLowerCase().replace(/[^a-z0-9]+/, "-").replace(/-$/, "");
 }
 
 function createShape(slug) {
@@ -43,15 +42,13 @@ function createBun(type, slug) {
     return bun;
 }
 
-/* ----- pain : les deux parties apparaissent ensemble ----- */
 function setBread(slug) {
-    // si un autre pain était choisi, on le remplace
     if (currentBread) removeBread();
 
     currentBread = slug;
     counts[slug] = 1;
-    stack.prepend(createBun("bun-bottom", slug));   // partie du bas = tout en bas
-    stack.appendChild(createBun("bun-top", slug));  // partie du haut = tout en haut
+    stack.prepend(createBun("bun-bottom", slug));   
+    stack.appendChild(createBun("bun-top", slug));  
 }
 
 function removeBread() {
@@ -83,8 +80,7 @@ function removeFromSandwich(slug) {
 function showCategory(category) {
     const list = ingredients[category];
 
-    ingredientsBox.innerHTML = `<h4>${category}</h4>`; //innerHTML vide l'ancienne liste et affiche le titre de la nouvelle catégorie
-
+    ingredientsBox.innerHTML = `<h4>${category}</h4>`; 
     list.forEach(function (name) {
         const slug = makeSlug(name);
         if (counts[slug] === undefined) counts[slug] = 0;
@@ -92,9 +88,9 @@ function showCategory(category) {
         const ingredient = document.createElement("div");
         ingredient.classList.add("ingredient");
         ingredient.addEventListener("dragstart", function (e) {
-    draggedPlus = plus;
-    const shape = ingredient.querySelector(".ingredient-shape");
-    e.dataTransfer.setDragImage(shape, 32, 25); // l'image qui suit la souris
+        draggedPlus = plus;
+        const shape = ingredient.querySelector(".ingredient-shape");
+        e.dataTransfer.setDragImage(shape, 32, 25); // l'image qui suit la souris
 });
 
         const label = document.createElement("p");
@@ -117,7 +113,7 @@ function showCategory(category) {
 
         plus.addEventListener("click", function () {
             if (category === "Bread") {
-                if (counts[slug] >= 1) return;   // un seul pain de chaque
+                if (counts[slug] >= 1) return;   
                 setBread(slug);
                 showCategory(category);          // met à jour les compteurs
                 return;
@@ -175,7 +171,6 @@ document.getElementById("restart-btn").addEventListener("click", function () {
 document.getElementById("finish-btn").addEventListener("click", function () {
     const stack = document.getElementById("stack");
     const drinks = document.getElementById("drinks");
-    const sides = document.getElementById("sides");
 
     const popup = document.getElementById("finish-popup");
     const title = popup.querySelector("h1");
@@ -183,8 +178,7 @@ document.getElementById("finish-btn").addEventListener("click", function () {
 
     const hasIngredients =
         stack.children.length > 0 ||
-        drinks.children.length > 0 ||
-        sides.children.length > 0;
+        drinks.children.length > 0 ;
 
     if (hasIngredients) {
         title.textContent = "🎉 Congratulations!";
