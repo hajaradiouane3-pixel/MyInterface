@@ -64,9 +64,9 @@ function addToSandwich(slug, category) {
     if (category === "Drinks") {
         drinksBox.appendChild(piece);
     } else {
-        // on insère juste avant la partie haute du pain => entre les deux pains
+        
         const topBun = stack.querySelector(".bun-top");
-        stack.insertBefore(piece, topBun);   // si pas de pain : ajouté à la fin
+        stack.insertBefore(piece, topBun);   
     }
 }
 
@@ -90,7 +90,7 @@ function showCategory(category) {
         ingredient.addEventListener("dragstart", function (e) {
         draggedPlus = plus;
         const shape = ingredient.querySelector(".ingredient-shape");
-        e.dataTransfer.setDragImage(shape, 32, 25); // l'image qui suit la souris
+        e.dataTransfer.setDragImage(shape, 32, 25); 
 });
 
         const label = document.createElement("p");
@@ -115,7 +115,7 @@ function showCategory(category) {
             if (category === "Bread") {
                 if (counts[slug] >= 1) return;   
                 setBread(slug);
-                showCategory(category);          // met à jour les compteurs
+                showCategory(category);          
                 return;
             }
             counts[slug]++;
